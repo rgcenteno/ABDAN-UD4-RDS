@@ -498,7 +498,7 @@ sudo nano /var/www/app/www/.env
 
 4. Complete el bloque `CONFIGURACION DE MYSQL` con los datos de la instancia RDS y del usuario creado en el Paso 8.3:
 
-```ini
+```ini hl_lines="3 5 7 9"
 # CONFIGURACION DE MYSQL
 # Punto de enlace de la base de datos MySQL
 db.host=""
@@ -509,10 +509,12 @@ db.user=""
 # Password de ese usuario
 db.pass=""
 db.charset='utf8mb4'
-db.ssl_pem="/var/www/app/www/global-bundle.pem"
+db.ssl_pem="/var/www/app/www/global-bundle.pem" # (1)
 db.emulated='1'
 ```
 
+   1.  Si tienes algún problema con los certificados, asegúrate de que el fichero `global-bundle.pem` existe. En caso de no existir ejecuta de nuevo el paso 2.
+    
    Sustituya `db.host` por el punto de enlace real anotado en el Paso 7. El resto de variables del bloque (`db.charset`, `db.ssl_pem`, `db.emulated`) **no deben modificarse**.
 
 > **Nota:** la variable `db.ssl_pem` apunta al paquete de certificados raíz de Amazon RDS (`global-bundle.pem`), incluido en el repositorio de la aplicación. Gracias a él, la conexión entre la aplicación y la base de datos viaja **cifrada mediante TLS** y el certificado del servidor RDS se valida. Puede comprobar su presencia con `ls -l /var/www/app/www/global-bundle.pem`.
@@ -645,7 +647,7 @@ sudo nano /var/www/app/www/.env
 
 3. Modifique el bloque `CONFIGURACION DE SESIONES`:
 
-```ini
+```ini hl_lines="3 5 9"
 # CONFIGURACION DE SESIONES
 #'local' para local, 'dynamo' para usar dynamodb
 session.type='dynamo'
@@ -706,7 +708,7 @@ Llegados a este punto, **el estado de la sesión ya no reside en la instancia EC
 
 Fíjate que si comentas la configuración `dynamo.endpoint` poniendo un caracter de # antes, las sesiones remotas siguen funcionando. 
 
-```ini
+```ini hl_lines="9"
 # CONFIGURACION DE SESIONES
 #'local' para local, 'dynamo' para usar dynamodb
 session.type='dynamo'
